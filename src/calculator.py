@@ -5,8 +5,7 @@ import calendar
 from datetime import date
 from typing import Optional, Tuple
 
-MONTHLY_HOURS = 1.5
-LAST_MONTH_HOURS = 2.5
+MONTHLY_HOURS = 2.5
 POLICY_START_DATE = date(2026, 1, 1)
 
 
@@ -35,17 +34,11 @@ def count_months_ceil(start_date: date, end_date: date) -> int:
         return raw_months + 1
 
 
-def calculate_required_hours(months: int, is_resigned: bool) -> float:
-    """根据月数和是否离职计算所需学时。"""
+def calculate_required_hours(months: int) -> float:
+    """根据月数计算所需学时（每月2.5小时，在职/离职统一标准）。"""
     if months <= 0:
         return 0.0
-
-    if is_resigned:
-        if months == 1:
-            return LAST_MONTH_HOURS
-        return (months - 1) * MONTHLY_HOURS + LAST_MONTH_HOURS
-    else:
-        return months * MONTHLY_HOURS
+    return months * MONTHLY_HOURS
 
 
 def evaluate_employee(
@@ -79,7 +72,7 @@ def evaluate_employee(
         return 0.0, 0, "不适用"
 
     months = count_months_ceil(effective_join, end_date)
-    required = calculate_required_hours(months, is_resigned)
+    required = calculate_required_hours(months)
 
     if training_hours >= required:
         status = "通过"
