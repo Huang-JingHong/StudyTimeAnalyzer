@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+build_temp/
+dist/
+*.spec
+*.egg-info/
+.env
+output/StudyTimeAnalyzer
+input/
